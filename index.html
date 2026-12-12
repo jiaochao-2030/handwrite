@@ -1,15 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>English Handwriting Practice - Letter Size</title>
-  <!-- 引入规整的教科书级手写字体 (Patrick Hand) -->
+
+  <!-- Handwriting font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
-  
+
   <style>
-    /* 打印页面设置：标准 US Letter 尺寸 (8.5in x 11in) */
     @page {
       size: letter;
       margin: 0;
@@ -28,7 +30,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* 模拟纸张容器 */
+    /* Worksheet page */
     .page {
       width: 8.5in;
       height: 11in;
@@ -40,7 +42,7 @@
       flex-direction: column;
     }
 
-    /* 页眉信息 */
+    /* Header */
     .header {
       display: flex;
       justify-content: space-between;
@@ -68,7 +70,7 @@
       padding-right: 65px;
     }
 
-    /* 连续 14 行四线三格容器 */
+    /* Writing lines */
     .line-group {
       flex: 1;
       display: flex;
@@ -77,25 +79,25 @@
       background-color: #ffffff;
     }
 
-    /* 标准英文四线三格（用纯白 #ffffff 代替 transparent，防止部分打印机/PDF渲染器将透明渐变黑化） */
     .writing-line {
       position: relative;
       height: 42px;
       width: 100%;
+      flex-shrink: 0;
       background-color: #ffffff;
       background-image: linear-gradient(
         to bottom,
-        #6b9ac4 0px, #6b9ac4 1px,          /* 第一线：顶线 (蓝色实线) */
+        #6b9ac4 0px, #6b9ac4 1px,
         #ffffff 1px, #ffffff 14px,
-        #d9534f 14px, #d9534f 15px,        /* 第二线：中线 (红色基准) */
+        #d9534f 14px, #d9534f 15px,
         #ffffff 15px, #ffffff 28px,
-        #d9534f 28px, #d9534f 29px,        /* 第三线：基线 Baseline (红色基准) */
+        #d9534f 28px, #d9534f 29px,
         #ffffff 29px, #ffffff 41px,
-        #6b9ac4 41px, #6b9ac4 42px         /* 第四线：底线 (蓝色实线) */
+        #6b9ac4 41px, #6b9ac4 42px
       );
     }
 
-    /* 将第二线（中线）渲染为虚线 */
+    /* Dashed middle line */
     .writing-line::before {
       content: "";
       position: absolute;
@@ -112,20 +114,152 @@
       );
     }
 
-    /* 描红文字样式 */
+    /* Tracing text */
     .trace-text {
       position: relative;
       top: 3px;
       font-family: 'Patrick Hand', cursive;
       font-size: 27px;
-      color: #9aa5b1; /* 浅灰描红字色，黑白打印同样清晰易描 */
+      color: #9aa5b1;
       line-height: 28px;
       padding-left: 8px;
       letter-spacing: 0.8px;
       user-select: none;
+      white-space: nowrap;
     }
 
-    /* 打印专用样式：严格白底黑字 */
+    /* Action buttons */
+    .action-buttons {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      display: flex;
+      gap: 10px;
+      z-index: 100;
+    }
+
+    .action-btn {
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .update-btn {
+      background: #059669;
+    }
+
+    .update-btn:hover {
+      background: #047857;
+    }
+
+    .print-btn {
+      background: #2563eb;
+    }
+
+    .print-btn:hover {
+      background: #1d4ed8;
+    }
+
+    /* Popup overlay */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 200;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 600px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal h2 {
+      margin-bottom: 8px;
+      font-size: 21px;
+    }
+
+    .modal-description {
+      color: #666;
+      font-size: 14px;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .sentence-inputs {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sentence-inputs textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+    }
+
+    .sentence-inputs textarea:focus {
+      outline: 2px solid #60a5fa;
+      border-color: #2563eb;
+    }
+
+    .sentence-counter {
+      text-align: right;
+      font-size: 13px;
+      color: #666;
+      margin-top: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .modal-actions button {
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .cancel-btn {
+      background: #e5e7eb;
+      color: #333;
+    }
+
+    .apply-btn {
+      background: #2563eb;
+      color: white;
+    }
+
+    .modal-actions button:hover {
+      opacity: 0.85;
+    }
+
+    /* Print settings */
     @media print {
       html, body {
         background: #ffffff !important;
@@ -134,71 +268,113 @@
         margin: 0 !important;
         padding: 0 !important;
       }
+
       .page {
         background: #ffffff !important;
         background-color: #ffffff !important;
         color: #000000 !important;
         box-shadow: none !important;
         margin: 0 !important;
-        width: 100%;
-        height: 100%;
+        width: 8.5in;
+        height: 11in;
       }
+
       .no-print {
         display: none !important;
       }
+
       * {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
     }
 
-    /* 悬浮打印按钮 */
-    .print-btn {
-      position: fixed;
-      bottom: 24px;
-      right: 24px;
-      background: #2563eb;
-      color: white;
-      border: none;
-      padding: 12px 24px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
-      transition: background 0.2s;
-    }
-    .print-btn:hover {
-      background: #1d4ed8;
+    /* Small screens */
+    @media screen and (max-width: 700px) {
+      html, body {
+        display: block;
+        overflow-x: auto;
+      }
+
+      .page {
+        margin: 0 auto;
+      }
+
+      .action-buttons {
+        position: fixed;
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        justify-content: center;
+      }
+
+      .action-btn {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
     }
   </style>
 </head>
+
 <body>
 
-  <button class="print-btn no-print" onclick="window.print()">🖨️ 打印练习页 (Letter)</button>
+  <!-- Action buttons -->
+  <div class="action-buttons no-print">
+    <button class="action-btn update-btn" onclick="openEditor()">
+      ✏️ Update Sentences
+    </button>
 
+    <button class="action-btn print-btn" onclick="window.print()">
+      🖨️ Print
+    </button>
+  </div>
+
+  <!-- Worksheet -->
   <div class="page">
-    <!-- 页眉 -->
+
+    <!-- Header -->
     <div class="header">
       <h1>ENGLISH HANDWRITING PRACTICE</h1>
+
       <div class="header-meta">
         <div>Name: <span></span></div>
         <div>Date: <span></span></div>
       </div>
     </div>
 
-    <!-- 连续 14 行四线三格（前7行描红 + 后7行抄写） -->
-    <div class="line-group">
-      <!-- 前 7 行：描红 -->
-      <div class="writing-line"><div class="trace-text">1. Actions speak louder than words.</div></div>
-      <div class="writing-line"><div class="trace-text">2. Knowledge is power, practice makes perfect.</div></div>
-      <div class="writing-line"><div class="trace-text">3. Where there is a will, there is a way.</div></div>
-      <div class="writing-line"><div class="trace-text">4. Every cloud has a silver lining.</div></div>
-      <div class="writing-line"><div class="trace-text">5. Fortune favors the bold and prepared mind.</div></div>
-      <div class="writing-line"><div class="trace-text">6. Time waits for no one; seize the day.</div></div>
-      <div class="writing-line"><div class="trace-text">7. A journey of a thousand miles begins with a single step.</div></div>
+    <!-- 14 writing lines -->
+    <div class="line-group" id="lineGroup">
 
-      <!-- 后 7 行：空白抄写 -->
+      <!-- First 7 lines: Tracing -->
+      <div class="writing-line">
+        <div class="trace-text"></div>
+      </div>
+
+      <div class="writing-line">
+        <div class="trace-text"></div>
+      </div>
+
+      <div class="writing-line">
+        <div class="trace-text"></div>
+      </div>
+
+      <div class="writing-line">
+        <div class="trace-text"></div>
+      </div>
+
+      <div class="writing-line">
+        <div class="trace-text"></div>
+      </div>
+
+      <div class="writing-line">
+        <div class="trace-text"></div>
+      </div>
+
+      <div class="writing-line">
+        <div class="trace-text"></div>
+      </div>
+
+      <!-- Last 7 lines: Blank handwriting practice -->
       <div class="writing-line"></div>
       <div class="writing-line"></div>
       <div class="writing-line"></div>
@@ -206,8 +382,170 @@
       <div class="writing-line"></div>
       <div class="writing-line"></div>
       <div class="writing-line"></div>
+
     </div>
   </div>
+
+  <!-- Sentence editor popup -->
+  <div class="modal-overlay no-print" id="sentenceModal">
+
+    <div class="modal">
+
+      <h2>Update Handwriting Sentences</h2>
+
+      <p class="modal-description">
+        Enter up to 7 sentences. Each sentence will occupy
+        one handwriting practice line.
+      </p>
+
+      <div class="sentence-inputs" id="sentenceInputs"></div>
+
+      <div class="sentence-counter" id="sentenceCounter">
+        7 / 7 sentences
+      </div>
+
+      <div class="modal-actions">
+
+        <button class="cancel-btn" onclick="closeEditor()">
+          Cancel
+        </button>
+
+        <button class="apply-btn" onclick="applySentences()">
+          Apply
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+
+    // Default sentences
+    const defaultSentences = [
+      "Actions speak louder than words.",
+      "Knowledge is power, practice makes perfect.",
+      "Where there is a will, there is a way.",
+      "Every cloud has a silver lining.",
+      "Fortune favors the bold and prepared mind.",
+      "Time waits for no one; seize the day.",
+      "A journey of a thousand miles begins with a single step."
+    ];
+
+    // Get all tracing text elements
+    function getSentenceLines() {
+      return document.querySelectorAll(".trace-text");
+    }
+
+    // Update worksheet sentences
+    function renderSentences(sentences) {
+
+      const lines = getSentenceLines();
+
+      lines.forEach((line, index) => {
+
+        if (index < sentences.length) {
+
+          line.textContent = `${index + 1}. ${sentences[index]}`;
+          line.style.display = "";
+
+        } else {
+
+          line.textContent = "";
+          line.style.display = "none";
+
+        }
+
+      });
+
+    }
+
+    // Open popup editor
+    function openEditor() {
+
+      const modal = document.getElementById("sentenceModal");
+      const container = document.getElementById("sentenceInputs");
+
+      const currentSentences = Array.from(getSentenceLines())
+        .map(line => line.textContent.replace(/^\d+\.\s*/, ""))
+        .filter(text => text.trim() !== "");
+
+      container.innerHTML = "";
+
+      // Create 7 input boxes
+      for (let i = 0; i < 7; i++) {
+
+        const textarea = document.createElement("textarea");
+
+        textarea.placeholder = `Sentence ${i + 1}...`;
+        textarea.value = currentSentences[i] || "";
+        textarea.maxLength = 500;
+
+        textarea.addEventListener("input", updateCounter);
+
+        container.appendChild(textarea);
+
+      }
+
+      updateCounter();
+
+      modal.style.display = "flex";
+
+    }
+
+    // Close popup
+    function closeEditor() {
+
+      document.getElementById("sentenceModal").style.display = "none";
+
+    }
+
+    // Update sentence counter
+    function updateCounter() {
+
+      const inputs = document.querySelectorAll(
+        "#sentenceInputs textarea"
+      );
+
+      const count = Array.from(inputs)
+        .filter(input => input.value.trim() !== "").length;
+
+      document.getElementById("sentenceCounter").textContent =
+        `${count} / 7 sentences`;
+
+    }
+
+    // Apply new sentences
+    function applySentences() {
+
+      const inputs = document.querySelectorAll(
+        "#sentenceInputs textarea"
+      );
+
+      const sentences = Array.from(inputs)
+        .map(input => input.value.trim())
+        .filter(text => text !== "");
+
+      renderSentences(sentences);
+
+      closeEditor();
+
+    }
+
+    // Close popup when clicking outside
+    document.getElementById("sentenceModal")
+      .addEventListener("click", function(event) {
+
+        if (event.target === this) {
+          closeEditor();
+        }
+
+      });
+
+    // Initialize worksheet
+    renderSentences(defaultSentences);
+
+  </script>
 
 </body>
 </html>

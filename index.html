@@ -7,10 +7,10 @@
 
   <title>English Handwriting Practice - Letter Size</title>
 
-  <!-- Handwriting font -->
+  <!-- Kalam Handwriting Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
 
   <style>
     /* US Letter page settings */
@@ -88,6 +88,16 @@
       flex-shrink: 0;
       background-color: #ffffff;
 
+      /*
+        Four guide lines:
+        0px  = Top blue line
+        14px = Dashed middle line
+        28px = Solid red baseline
+        41px = Bottom blue line
+
+        Lowercase letters should fill the middle zone:
+        from 14px to 28px.
+      */
       background-image: linear-gradient(
         to bottom,
         #6b9ac4 0px, #6b9ac4 1px,
@@ -108,7 +118,6 @@
       left: 0;
       right: 0;
       height: 1px;
-
       background: repeating-linear-gradient(
         to right,
         #ffffff 0px,
@@ -118,18 +127,23 @@
       );
     }
 
-    /* Tracing text */
+    /* Kalam tracing text */
     .trace-text {
-      position: relative;
-      top: 3px;
-      font-family: 'Patrick Hand', cursive;
-      font-size: 27px;
-      color: #9aa5b1;
-      line-height: 28px;
-      padding-left: 8px;
-      letter-spacing: 0.8px;
-      user-select: none;
-      white-space: nowrap;
+        position: relative;
+        top: 8px;
+    
+        font-family: 'Kalam', cursive;
+        font-size: 30px;
+        font-weight: 400;
+    
+        color: #9aa5b1;
+        line-height: 28px;
+    
+        padding-left: 8px;
+        letter-spacing: 0.8px;
+    
+        user-select: none;
+        white-space: nowrap;
     }
 
     /* Action buttons */
@@ -340,7 +354,6 @@
 
   </div>
 
-
   <!-- Worksheet -->
   <div class="page">
 
@@ -355,7 +368,6 @@
       </div>
 
     </div>
-
 
     <!-- Four-line writing area: 7 tracing + 7 blank lines -->
     <div class="line-group">
@@ -389,7 +401,6 @@
         <div class="trace-text"></div>
       </div>
 
-
       <!-- Last 7 lines: Blank handwriting practice -->
       <div class="writing-line"></div>
       <div class="writing-line"></div>
@@ -402,7 +413,6 @@
     </div>
 
   </div>
-
 
   <!-- Sentence editor popup -->
   <div
@@ -459,7 +469,6 @@ Where there is a will, there is a way."></textarea>
 
   </div>
 
-
   <script>
 
     // =====================================
@@ -476,17 +485,13 @@ Where there is a will, there is a way."></textarea>
       "A journey of a thousand miles begins with a single step."
     ];
 
-
     // =====================================
     // Get handwriting lines
     // =====================================
 
     function getSentenceLines() {
-
       return document.querySelectorAll(".trace-text");
-
     }
-
 
     // =====================================
     // Update worksheet sentences
@@ -517,7 +522,6 @@ Where there is a will, there is a way."></textarea>
 
     }
 
-
     // =====================================
     // Read sentences from the text box
     // =====================================
@@ -531,7 +535,6 @@ Where there is a will, there is a way."></textarea>
         .filter(line => line !== "");
 
     }
-
 
     // =====================================
     // Open popup editor
@@ -557,7 +560,6 @@ Where there is a will, there is a way."></textarea>
 
     }
 
-
     // =====================================
     // Close popup
     // =====================================
@@ -568,7 +570,6 @@ Where there is a will, there is a way."></textarea>
         "none";
 
     }
-
 
     // =====================================
     // Update sentence counter
@@ -597,7 +598,6 @@ Where there is a will, there is a way."></textarea>
 
     }
 
-
     // =====================================
     // Apply new sentences
     // =====================================
@@ -620,14 +620,12 @@ Where there is a will, there is a way."></textarea>
 
     }
 
-
     // =====================================
     // Listen for text changes
     // =====================================
 
     document.getElementById("sentenceText")
       .addEventListener("input", updateCounter);
-
 
     // =====================================
     // Close popup when clicking outside
@@ -643,7 +641,6 @@ Where there is a will, there is a way."></textarea>
         }
 
       });
-
 
     // =====================================
     // Initialize worksheet

@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>English Handwriting Practice - Letter Size</title>
 
   <!-- Handwriting font -->
@@ -12,6 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet">
 
   <style>
+    /* US Letter page settings */
     @page {
       size: letter;
       margin: 0;
@@ -70,7 +72,7 @@
       padding-right: 65px;
     }
 
-    /* Writing lines */
+    /* Four-line handwriting area */
     .line-group {
       flex: 1;
       display: flex;
@@ -85,6 +87,7 @@
       width: 100%;
       flex-shrink: 0;
       background-color: #ffffff;
+
       background-image: linear-gradient(
         to bottom,
         #6b9ac4 0px, #6b9ac4 1px,
@@ -105,6 +108,7 @@
       left: 0;
       right: 0;
       height: 1px;
+
       background: repeating-linear-gradient(
         to right,
         #ffffff 0px,
@@ -147,6 +151,7 @@
       font-weight: 600;
       cursor: pointer;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: background 0.2s;
     }
 
     .update-btn {
@@ -177,6 +182,7 @@
       padding: 20px;
     }
 
+    /* Popup window */
     .modal {
       background: white;
       width: 100%;
@@ -191,6 +197,7 @@
     .modal h2 {
       margin-bottom: 8px;
       font-size: 21px;
+      color: #111827;
     }
 
     .modal-description {
@@ -200,20 +207,16 @@
       line-height: 1.5;
     }
 
-    .sentence-inputs {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    /* Single text box */
     .sentence-inputs textarea {
       width: 100%;
-      min-height: 48px;
-      padding: 10px;
+      min-height: 220px;
+      padding: 12px;
       border: 1px solid #ccc;
       border-radius: 6px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 15px;
+      line-height: 1.7;
       resize: vertical;
     }
 
@@ -222,6 +225,7 @@
       border-color: #2563eb;
     }
 
+    /* Sentence counter */
     .sentence-counter {
       text-align: right;
       font-size: 13px;
@@ -229,6 +233,7 @@
       margin-top: 10px;
     }
 
+    /* Popup buttons */
     .modal-actions {
       display: flex;
       justify-content: flex-end;
@@ -257,6 +262,31 @@
 
     .modal-actions button:hover {
       opacity: 0.85;
+    }
+
+    /* Small screen support */
+    @media screen and (max-width: 700px) {
+      html, body {
+        display: block;
+        overflow-x: auto;
+      }
+
+      .page {
+        margin: 0 auto;
+      }
+
+      .action-buttons {
+        position: fixed;
+        bottom: 12px;
+        right: 12px;
+        left: 12px;
+        justify-content: center;
+      }
+
+      .action-btn {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
     }
 
     /* Print settings */
@@ -288,31 +318,6 @@
         print-color-adjust: exact !important;
       }
     }
-
-    /* Small screens */
-    @media screen and (max-width: 700px) {
-      html, body {
-        display: block;
-        overflow-x: auto;
-      }
-
-      .page {
-        margin: 0 auto;
-      }
-
-      .action-buttons {
-        position: fixed;
-        bottom: 12px;
-        right: 12px;
-        left: 12px;
-        justify-content: center;
-      }
-
-      .action-btn {
-        padding: 12px 14px;
-        font-size: 13px;
-      }
-    }
   </style>
 </head>
 
@@ -320,30 +325,40 @@
 
   <!-- Action buttons -->
   <div class="action-buttons no-print">
-    <button class="action-btn update-btn" onclick="openEditor()">
+
+    <button
+      class="action-btn update-btn"
+      onclick="openEditor()">
       ✏️ Update Sentences
     </button>
 
-    <button class="action-btn print-btn" onclick="window.print()">
+    <button
+      class="action-btn print-btn"
+      onclick="window.print()">
       🖨️ Print
     </button>
+
   </div>
+
 
   <!-- Worksheet -->
   <div class="page">
 
     <!-- Header -->
     <div class="header">
+
       <h1>ENGLISH HANDWRITING PRACTICE</h1>
 
       <div class="header-meta">
         <div>Name: <span></span></div>
         <div>Date: <span></span></div>
       </div>
+
     </div>
 
-    <!-- 14 writing lines -->
-    <div class="line-group" id="lineGroup">
+
+    <!-- Four-line writing area: 7 tracing + 7 blank lines -->
+    <div class="line-group">
 
       <!-- First 7 lines: Tracing -->
       <div class="writing-line">
@@ -374,6 +389,7 @@
         <div class="trace-text"></div>
       </div>
 
+
       <!-- Last 7 lines: Blank handwriting practice -->
       <div class="writing-line"></div>
       <div class="writing-line"></div>
@@ -384,44 +400,72 @@
       <div class="writing-line"></div>
 
     </div>
+
   </div>
 
+
   <!-- Sentence editor popup -->
-  <div class="modal-overlay no-print" id="sentenceModal">
+  <div
+    class="modal-overlay no-print"
+    id="sentenceModal">
 
     <div class="modal">
 
       <h2>Update Handwriting Sentences</h2>
 
       <p class="modal-description">
-        Enter up to 7 sentences. Each sentence will occupy
-        one handwriting practice line.
+        Enter up to 7 sentences, one sentence per line.
+        Blank lines will be ignored.
       </p>
 
-      <div class="sentence-inputs" id="sentenceInputs"></div>
+      <!-- One text box for all sentences -->
+      <div class="sentence-inputs">
 
-      <div class="sentence-counter" id="sentenceCounter">
-        7 / 7 sentences
+        <textarea
+          id="sentenceText"
+          rows="9"
+          maxlength="3500"
+          placeholder="Actions speak louder than words.
+Knowledge is power, practice makes perfect.
+Where there is a will, there is a way."></textarea>
+
       </div>
 
+      <!-- Counter -->
+      <div
+        class="sentence-counter"
+        id="sentenceCounter">
+        0 / 7 sentences
+      </div>
+
+      <!-- Popup actions -->
       <div class="modal-actions">
 
-        <button class="cancel-btn" onclick="closeEditor()">
+        <button
+          class="cancel-btn"
+          onclick="closeEditor()">
           Cancel
         </button>
 
-        <button class="apply-btn" onclick="applySentences()">
+        <button
+          class="apply-btn"
+          onclick="applySentences()">
           Apply
         </button>
 
       </div>
 
     </div>
+
   </div>
+
 
   <script>
 
-    // Default sentences
+    // =====================================
+    // Default handwriting sentences
+    // =====================================
+
     const defaultSentences = [
       "Actions speak louder than words.",
       "Knowledge is power, practice makes perfect.",
@@ -432,12 +476,22 @@
       "A journey of a thousand miles begins with a single step."
     ];
 
-    // Get all tracing text elements
+
+    // =====================================
+    // Get handwriting lines
+    // =====================================
+
     function getSentenceLines() {
+
       return document.querySelectorAll(".trace-text");
+
     }
 
+
+    // =====================================
     // Update worksheet sentences
+    // =====================================
+
     function renderSentences(sentences) {
 
       const lines = getSentenceLines();
@@ -446,12 +500,15 @@
 
         if (index < sentences.length) {
 
-          line.textContent = `${index + 1}. ${sentences[index]}`;
+          line.textContent =
+            `${index + 1}. ${sentences[index]}`;
+
           line.style.display = "";
 
         } else {
 
           line.textContent = "";
+
           line.style.display = "none";
 
         }
@@ -460,71 +517,102 @@
 
     }
 
+
+    // =====================================
+    // Read sentences from the text box
+    // =====================================
+
+    function getInputSentences() {
+
+      return document.getElementById("sentenceText")
+        .value
+        .split(/\r?\n/)
+        .map(line => line.trim())
+        .filter(line => line !== "");
+
+    }
+
+
+    // =====================================
     // Open popup editor
+    // =====================================
+
     function openEditor() {
 
-      const modal = document.getElementById("sentenceModal");
-      const container = document.getElementById("sentenceInputs");
-
       const currentSentences = Array.from(getSentenceLines())
-        .map(line => line.textContent.replace(/^\d+\.\s*/, ""))
+
+        .map(line =>
+          line.textContent.replace(/^\d+\.\s*/, "")
+        )
+
         .filter(text => text.trim() !== "");
 
-      container.innerHTML = "";
-
-      // Create 7 input boxes
-      for (let i = 0; i < 7; i++) {
-
-        const textarea = document.createElement("textarea");
-
-        textarea.placeholder = `Sentence ${i + 1}...`;
-        textarea.value = currentSentences[i] || "";
-        textarea.maxLength = 500;
-
-        textarea.addEventListener("input", updateCounter);
-
-        container.appendChild(textarea);
-
-      }
+      document.getElementById("sentenceText").value =
+        currentSentences.join("\n");
 
       updateCounter();
 
-      modal.style.display = "flex";
+      document.getElementById("sentenceModal").style.display =
+        "flex";
 
     }
 
+
+    // =====================================
     // Close popup
+    // =====================================
+
     function closeEditor() {
 
-      document.getElementById("sentenceModal").style.display = "none";
+      document.getElementById("sentenceModal").style.display =
+        "none";
 
     }
 
+
+    // =====================================
     // Update sentence counter
+    // =====================================
+
     function updateCounter() {
 
-      const inputs = document.querySelectorAll(
-        "#sentenceInputs textarea"
-      );
+      const sentences = getInputSentences();
 
-      const count = Array.from(inputs)
-        .filter(input => input.value.trim() !== "").length;
+      const count = sentences.length;
 
-      document.getElementById("sentenceCounter").textContent =
-        `${count} / 7 sentences`;
+      const counter =
+        document.getElementById("sentenceCounter");
+
+      counter.textContent = `${count} / 7 sentences`;
+
+      if (count > 7) {
+
+        counter.style.color = "#dc2626";
+
+      } else {
+
+        counter.style.color = "#666";
+
+      }
 
     }
 
+
+    // =====================================
     // Apply new sentences
+    // =====================================
+
     function applySentences() {
 
-      const inputs = document.querySelectorAll(
-        "#sentenceInputs textarea"
-      );
+      const sentences = getInputSentences();
 
-      const sentences = Array.from(inputs)
-        .map(input => input.value.trim())
-        .filter(text => text !== "");
+      if (sentences.length > 7) {
+
+        alert("Please enter no more than 7 sentences.");
+
+        return;
+
+      }
 
       renderSentences(sentences);
 
@@ -532,17 +620,35 @@
 
     }
 
+
+    // =====================================
+    // Listen for text changes
+    // =====================================
+
+    document.getElementById("sentenceText")
+      .addEventListener("input", updateCounter);
+
+
+    // =====================================
     // Close popup when clicking outside
+    // =====================================
+
     document.getElementById("sentenceModal")
       .addEventListener("click", function(event) {
 
         if (event.target === this) {
+
           closeEditor();
+
         }
 
       });
 
+
+    // =====================================
     // Initialize worksheet
+    // =====================================
+
     renderSentences(defaultSentences);
 
   </script>
